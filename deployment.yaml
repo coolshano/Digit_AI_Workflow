@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digit-dashboard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: digit-dashboard
+  template:
+    metadata:
+      labels:
+        app: digit-dashboard
+    spec:
+      containers:
+      - name: digit-dashboard
+        image: 204303798484.dkr.ecr.eu-west-2.amazonaws.com/digit
+        ports:
+        - containerPort: 3000
+

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digit-worker
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: digit-worker
+
+  template:
+    metadata:
+      labels:
+        app: digit-worker
+
+    spec:
+      serviceAccountName: digit-worker-sa
+
+      containers:
+      - name: digit-worker
+        image: 204303798484.dkr.ecr.eu-west-2.amazonaws.com/digit-worker:latest
+        imagePullPolicy: Always
+
+        env:
+        - name: AWS_DEFAULT_REGION
+          value: "eu-west-2"
+
+        - name: QUEUE_URL
+          value: "https://sqs.eu-west-2.amazonaws.com/204303798484/digit"
+
+        - name: ANALYTICS_URL
+          value: "http://analytics-service:8000/analytics"
+
+        - name: YOLO_CONFIG_DIR
+          value: "/tmp/Ultralytics"
+
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "1000m"
+            memory: "1Gi"
